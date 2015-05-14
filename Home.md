@@ -20,3 +20,7 @@ Byte verde: G7 G6 G5 G4 G3 G2 G1 G0
 El primer paquete que recibe un LED lo consume para definir su color. El resto simplemente lo reenvía al próximo LED. Una vez todos los LEDs reciben un paquete se debe enviar una pausa mayor de 50uS (microsegundos). Cuando los ICs reciben esta pausa, entonces despliegan el color.
 
 Cada bit se define en términos de una señal cuadrada, donde el duty cycle define si es un 1 o un 0 y el cycle time = 1.25uS, como se muestra en la gráfica abajo.
+
+La ventaja más importante de estos LEDs es que se pueden controlar muchos de ellos utilizando una sola señal. Según el datasheet, son capaces de actualizar 1024 leds a un rate de 30fps teóricamente. Ésto estaba en línea con lo que queríamos hacer. Los que conseguimos venían en rollos de 4 metros. Éstos tienen una distancia entre cada LED de 16.7mm. Decidimos usar 2 metros de LEDS para la circunferencia lo que equivale a 120 LEDs.  La razón principal fue que de esta forma tendríamos 2 líneas con cada rollo de 4 metros y entonces reduciríamos la cantidad de empates y soldaduras requeridas.
+
+Al considerar la separación de estos LEDs la altura nos dió aproximadamente 4 pies. Por esta razón escogimos 64 líneas (múltiplo de 8 más cercano). De esta forma podríamos tener grupos de 960 LEDs para mantenernos en los specs cerca de los 30fps.
