@@ -3,7 +3,7 @@ Welcome to the DueLeds wiki!
 A brief explanation in spanish...
 
 #Introducción
-Este proyecto consistió de crear un display de LEDs que fuera visible desde cualquier posición a 360 grados para una actividad de promoción en Interphex 2014. Para el proyecto se usaron 8400 LEDs conectados en forma de matriz de 120 columnas x 64 filas. Se usaron dos controladores. El Arduino Due se utilizó para manejar los LEDs y se utilizó un Arduino Uno para detectar las bandas de frecuencias de sonido.
+Este proyecto consistió de crear un display de LEDs que fuera visible desde cualquier posición a 360 grados para una actividad de promoción en Interphex 2014. Para el proyecto se usaron 7680 LEDs conectados en forma de matriz de 120 columnas x 64 filas. Se usaron dos controladores. El Arduino Due se utilizó para manejar los LEDs y se utilizó un Arduino Uno para detectar las bandas de frecuencias de sonido.
 
 El proyecto fué inspirado y basado en la librería de Adafruit_NeoMatrix. 
 
@@ -34,7 +34,7 @@ El Due tiene 96KB de RAM y 512KB de Flash para el programa. Además, es un proce
 # Retos y Soluciones
 El Due nos puso en buen terreno en cuanto a la memoria. Otro problema que teníamos era que el Due trabaja a 3.3V y es sumamente intolerable a recibir cualquier voltaje por encima de 3.7. En esencia se daña el procesador si se le aplican 5V en cualquiera de los I/O. Tuvimos que utilizar los "level shifters" de Adafruit que son convertidores bi-direccionales de nivel para poder enviarle los datos a los LEDs.
 
-Habiendo atendido esos dos contratiempos, entonces nos enfocamos en el problema del refresh rate. El protocolo de los LEDs trabaja a 800KHz, eso equivale a un cycle time de 1.25uS. Eso quiere decir que para un LED el tiempo que toma recibir un paquete es 1.25uS x 24 bits = 30uS. El display tendría en total 120x64 = 8400 LEDs. Por lo tanto, el tiempo que requería enviar los paquetes de todos los LEDs era de 8400 x 30uS = 252,000 uS. Esto nos daba entonces un refresh rate de 1 / (0.252 S) = 3.96 fps.
+Habiendo atendido esos dos contratiempos, entonces nos enfocamos en el problema del refresh rate. El protocolo de los LEDs trabaja a 800KHz, eso equivale a un cycle time de 1.25uS. Eso quiere decir que para un LED el tiempo que toma recibir un paquete es 1.25uS x 24 bits = 30uS. El display tendría en total 120x64 = 8400 LEDs. Por lo tanto, el tiempo que requería enviar los paquetes de todos los LEDs era de 7680 x 30uS = 230,400 uS. Esto nos daba entonces un refresh rate de 1 / (0.230 S) = 4.34 fps.
 
 Este resultado nos dice que independientemente de la velocidad y el RAM que tengamos disponible en el procesador, lo máximo que podríamos aspirar con estos LEDs serían 4 fps. Eso sin contar con el tiempo adicional que el procesador se tardaría en hacer todo el procesamiento relacionado al programa de del display. Ante esta situación, teníamos dos alternativas básicamente. La primera era utilizar el Due por su capacidad de memoria como el "master controller" y tener 8 controladores independientes que manejaran 960 LEDs cada uno, dándonos un refresh rate teórico de 35 fps.
 
